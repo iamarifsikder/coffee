@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "name": "Americano Coffee",
+        "chef": "Mr. Matin Paul",
+        "price": "890 Taka",
+        "image": "https://i.ibb.co.com/1JJmLD6r/coffee-1.png"
+    },
+    {
+        "id": 2,
+        "name": "Black Coffee",
+        "chef": "Mr. Niba Sweden",
+        "price": "890 Taka",
+        "image": "https://i.ibb.co.com/1JmN3YR3/coffee-2.png"
+    },
+    {
+        "id": 3,
+        "name": "Espresso Coffee",
+        "chef": "Mrs. Morisha",
+        "price": "890 Taka",
+        "image": "https://i.ibb.co.com/w86GKc5/coffee-3.png"
+    },
+    {
+        "id": 4,
+        "name": "Cappuccino Coffee",
+        "chef": "Mr. Moruti",
+        "price": "890 Taka",
+        "image": "https://i.ibb.co.com/v6djLPdL/coffee-4.png"
+    },
+    {
+        "id": 5,
+        "name": "Macchiato",
+        "chef": "Mr. Moruti",
+        "price": "890 Taka",
+        "image": "https://i.ibb.co.com/7dLDwPRd/coffee-5.png"
+    },
+    {
+        "id": 6,
+        "name": "Decaf Coffee",
+        "chef": "Mr. Moruti",
+        "price": "890 Taka",
+        "image": "https://i.ibb.co.com/wZmm17bk/coffee-6.png"
+    }
+]
