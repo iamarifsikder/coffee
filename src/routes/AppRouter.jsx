@@ -22,9 +22,8 @@ const router = createBrowserRouter([
             {
                 path: '/coffee/:id',
                 element: <Coffee />,
-                loader: async () => {
-                    const response = await fetch('/coffee.json');
-                    return response.json();
+                loader: async ({ params }) => {
+                    return params.id;
                 }
             },
         ]
