@@ -1,4 +1,46 @@
+import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
+
 const AddCoffee = () => {
+
+    /*
+    * Steps to do to use TanStack Query with Axios
+    * 1. Create an async function, inside the the function use axios
+    * 2. Declare useMutation from tanstack query and pass an object inside it
+    * 3. Use mutationFn and as value use the axios function without ()
+    * 4. Use mutation.mutate() and insde pass the form data as object
+    */
+
+    const createCoffee = async (coffee) => {
+        const { data } = await axios.post('http://localhost:3000/api/coffee', coffee);
+        return data;
+    }
+
+    const mutation = useMutation({
+        mutationFn: createCoffee,
+        onSuccess: (data) => console.log('Mutation success', data),
+        onError: (error) => console.error(error)
+    });
+
+
+    const handleAddCoffee = (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+
+        const coffee = {
+            name: formData.get('name'),
+            chef: formData.get('chef'),
+            category: formData.get('category'),
+            taste: formData.get('taste'),
+            supplier: formData.get('supplier'),
+            details: formData.get('details'),
+            photo_url: formData.get('photo_url')
+        }
+
+        mutation.mutate(coffee);
+    }
+
     return (
         <section className="min-h-screen bg-[#f4f1ec] py-16 px-4">
             <div className="max-w-5xl mx-auto bg-[#ebe6df] rounded-xl shadow-md p-10">
@@ -17,7 +59,7 @@ const AddCoffee = () => {
                 </div>
 
                 {/* Form */}
-                <form className="space-y-6">
+                <form className="space-y-6" onSubmit={handleAddCoffee}>
 
                     {/* Row 1 */}
                     <div className="grid md:grid-cols-2 gap-6">
@@ -27,6 +69,7 @@ const AddCoffee = () => {
                                 type="text"
                                 placeholder="Enter coffee name"
                                 className="input input-bordered w-full bg-white"
+                                name="name"
                             />
                         </div>
 
@@ -36,6 +79,7 @@ const AddCoffee = () => {
                                 type="text"
                                 placeholder="Enter coffee chef"
                                 className="input input-bordered w-full bg-white"
+                                name="chef"
                             />
                         </div>
                     </div>
@@ -48,6 +92,7 @@ const AddCoffee = () => {
                                 type="text"
                                 placeholder="Enter coffee supplier"
                                 className="input input-bordered w-full bg-white"
+                                name="supplier"
                             />
                         </div>
 
@@ -57,6 +102,7 @@ const AddCoffee = () => {
                                 type="text"
                                 placeholder="Enter coffee taste"
                                 className="input input-bordered w-full bg-white"
+                                name="taste"
                             />
                         </div>
                     </div>
@@ -69,6 +115,7 @@ const AddCoffee = () => {
                                 type="text"
                                 placeholder="Enter coffee category"
                                 className="input input-bordered w-full bg-white"
+                                name="category"
                             />
                         </div>
 
@@ -78,6 +125,7 @@ const AddCoffee = () => {
                                 type="text"
                                 placeholder="Enter coffee details"
                                 className="input input-bordered w-full bg-white"
+                                name="details"
                             />
                         </div>
                     </div>
@@ -89,6 +137,7 @@ const AddCoffee = () => {
                             type="text"
                             placeholder="Enter photo URL"
                             className="input input-bordered w-full bg-white"
+                            name="photo_url"
                         />
                     </div>
 
@@ -97,7 +146,7 @@ const AddCoffee = () => {
                         type="submit"
                         className="btn w-full bg-[#d2b48c] hover:bg-[#c49a6c] text-white border-none text-lg font-semibold"
                     >
-                        Add Coffee
+                        {mutation.isPending ? 'Adding Coffee' : 'Add Coffee'}
                     </button>
 
                 </form>
