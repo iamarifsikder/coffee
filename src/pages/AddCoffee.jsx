@@ -35,6 +35,7 @@ const AddCoffee = () => {
             taste: formData.get('taste'),
             supplier: formData.get('supplier'),
             details: formData.get('details'),
+            price: formData.get('price'),
             photo_url: formData.get('photo_url')
         }
 
@@ -129,18 +130,29 @@ const AddCoffee = () => {
                             />
                         </div>
                     </div>
+                    <div className="grid md:grid-cols-2 gap-6">
+                        {/* Price */}
+                        <div>
+                            <label className="label font-semibold">Price</label>
+                            <input
+                                type="number"
+                                placeholder="Coffee price"
+                                className="input input-bordered w-full bg-white"
+                                name="price"
+                            />
+                        </div>
 
-                    {/* Photo URL */}
-                    <div>
-                        <label className="label font-semibold">Photo</label>
-                        <input
-                            type="text"
-                            placeholder="Enter photo URL"
-                            className="input input-bordered w-full bg-white"
-                            name="photo_url"
-                        />
+                        {/* Photo URL */}
+                        <div>
+                            <label className="label font-semibold">Photo</label>
+                            <input
+                                type="text"
+                                placeholder="Enter photo URL"
+                                className="input input-bordered w-full bg-white"
+                                name="photo_url"
+                            />
+                        </div>
                     </div>
-
                     {/* Submit Button */}
                     <button
                         type="submit"
